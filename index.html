@@ -1,31 +1,357 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>DATT 4074 Project</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virtual Analog Synthesizer | DATT4074</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.7;
+    color: #e4e9ed;
+    background: #11151b;
+}
+
+.site-header {
+    padding: 5rem 1.5rem 3rem;
+    text-align: center;
+    background: #191f27;
+    border-bottom: 1px solid #34423f;
+}
+
+.eyebrow {
+    color: #9cdbba;
+    letter-spacing: .18em;
+    font-size: .78rem;
+    font-weight: bold;
+}
+
+h1 {
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    line-height: 1.12;
+    margin: 1rem 0;
+}
+
+.subtitle {
+    color: #b5c0ca;
+    max-width: 650px;
+    margin: auto;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.4rem;
+    margin-top: 1.5rem;
+}
+
+a {
+    color: #9cdbba;
+}
+
+nav a {
+    text-decoration: none;
+    font-size: .9rem;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1.25rem;
+}
+
+section {
+    background: #1b222b;
+    border: 1px solid #303b46;
+    padding: clamp(1.2rem, 4vw, 2.3rem);
+    margin-bottom: 1.5rem;
+    border-radius: 12px;
+}
+
+h2 {
+    font-size: 1.5rem;
+    color: #9cdbba;
+    margin-bottom: 1rem;
+}
+
+h3 {
+    font-size: 1rem;
+    margin-bottom: .4rem;
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+p:last-child {
+    margin-bottom: 0;
+}
+
+.stats, .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.tile {
+    background: #11171e;
+    border: 1px solid #34404b;
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+.stat {
+    font-size: 2rem;
+    color: #9cdbba;
+    font-weight: bold;
+}
+
+.placeholder {
+    border: 1px dashed #65737e;
+    border-radius: 8px;
+    min-height: 150px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 1.5rem;
+    color: #b5c0ca;
+    background: #151b22;
+}
+
+img, video {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+}
+
+.caption {
+    font-size: .85rem;
+    color: #b5c0ca;
+    margin-top: .6rem;
+}
+
+ol {
+    padding-left: 1.5rem;
+}
+
+li {
+    margin-bottom: .5rem;
+}
+
+.site-footer {
+    text-align: center;
+    padding: 2rem;
+    color: #aab5bf;
+    font-size: .85rem;
+}
+
+a:focus-visible {
+    outline: 2px solid #9cdbba;
+    outline-offset: 4px;
+}
+</style>
 </head>
 
 <body>
 
-    <h1>DATT 4074 Project</h1>
+<header class="site-header">
 
-    <h2>Development Log</h2>
+    <p class="eyebrow">DATT4074 / PROJECT 1 / MAX 9</p>
 
-    <h3>Week 1</h3>
-    <p>
-        Progress:
+    <h1>Virtual Analog Synthesizer</h1>
+
+    <p class="subtitle">
+        An interactive digital instrument for shaping sound,
+        recording loops and building layered musical compositions.
     </p>
 
-    <p>
-        Insights:
-    </p>
+    <nav aria-label="Page navigation">
+        <a href="#about">Overview</a>
+        <a href="#demo">Demo</a>
+        <a href="#features">Features</a>
+        <a href="#technical">Technical</a>
+        <a href="#process">Process</a>
+    </nav>
 
-    <p>
-        Next Steps:
-    </p>
+</header>
 
-    <p>
-        Roadblocks:
-    </p>
+<main class="container">
+
+    <section id="about">
+
+        <h2>About the Project</h2>
+
+        <p>
+            This project explores virtual analog synthesis through
+            an interactive instrument built in Max 9. Users can
+            play notes, experiment with different waveforms,
+            shape the character of sound and record musical
+            layers using a three-track loop station.
+        </p>
+
+        <div class="stats">
+
+            <div class="tile">
+                <div class="stat">03</div>
+                Waveforms
+            </div>
+
+            <div class="tile">
+                <div class="stat">03</div>
+                Loop tracks
+            </div>
+
+            <div class="tile">
+                <div class="stat">08s</div>
+                Loop duration
+            </div>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>Instrument Interface</h2>
+
+        <div class="placeholder">
+            Synthesizer interface screenshot — to be added
+        </div>
+
+    </section>
+
+    <section id="demo">
+
+        <h2>Video Demonstration</h2>
+
+        <div class="placeholder">
+            Demonstration video — to be added
+        </div>
+
+    </section>
+
+    <section id="features">
+
+        <h2>Instrument Features</h2>
+
+        <div class="features">
+
+            <div class="tile">
+                <h3>Oscillators</h3>
+                <p>Sine, sawtooth and square waveforms.</p>
+            </div>
+
+            <div class="tile">
+                <h3>ADSR Envelope</h3>
+                <p>Adjust attack, decay, sustain and release.</p>
+            </div>
+
+            <div class="tile">
+                <h3>Filter &amp; LFO</h3>
+                <p>Shape frequency content and introduce modulation.</p>
+            </div>
+
+            <div class="tile">
+                <h3>Presets</h3>
+                <p>Recall different sound configurations.</p>
+            </div>
+
+            <div class="tile">
+                <h3>Loop Station</h3>
+                <p>Record, play and clear three independent eight-second tracks.</p>
+            </div>
+
+            <div class="tile">
+                <h3>Keyboard</h3>
+                <p>Play notes directly through the instrument interface.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>How to Use</h2>
+
+        <ol>
+            <li>Open the patch in Max 9 and enable audio.</li>
+
+            <li>Select a waveform or preset and play the keyboard.</li>
+
+            <li>Experiment with the envelope, filter and modulation controls.</li>
+
+            <li>Enable recording on a track, play for eight seconds,
+                then disable recording and enable playback.</li>
+
+            <li>Repeat on other tracks to layer sounds. Use the shared
+                playback controls to start or stop the loops.</li>
+        </ol>
+
+    </section>
+
+    <section id="technical">
+
+        <h2>Technical Implementation</h2>
+
+        <p>
+            The patch converts MIDI note values into oscillator
+            frequencies using <code>mtof</code>. A signal selector
+            switches between waveforms, while an ADSR envelope
+            shapes amplitude. A state-variable filter and
+            low-frequency oscillator provide further sound
+            manipulation. Audio buffers, recording objects and
+            looping playback objects support the multitrack
+            recording system.
+        </p>
+
+        <div class="placeholder">
+            Max patcher screenshot — to be added
+        </div>
+
+    </section>
+
+    <section id="process">
+
+        <h2>Development Process &amp; Reflection</h2>
+
+        <p>
+            The project developed from a basic oscillator system
+            into a playable instrument with sound-shaping controls,
+            presets and multitrack recording.
+        </p>
+
+        <p class="caption">
+            Further development documentation, research and
+            reflection to be added.
+        </p>
+
+    </section>
+
+    <section>
+
+        <h2>Project Files</h2>
+
+        <p>Max patch download — to be added.</p>
+
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    DATT4074 · Virtual Analog Synthesizer · 2026
+</footer>
 
 </body>
-</html> 
+</html>
