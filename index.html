@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Synthesizer for Dummies | DATT4074</title>
+
 <style>
 * {
     box-sizing: border-box;
@@ -19,358 +20,666 @@ body {
     background: #11151b;
 }
 
-.site-header {
-    padding: 5rem 1.5rem 3rem;
+header {
+    padding: 70px 20px 50px;
     text-align: center;
-    background: #191f27;
-    border-bottom: 1px solid #34423f;
+    background: #191f26;
 }
 
-.eyebrow {
-    color: #9cdbba;
-    letter-spacing: .18em;
-    font-size: .78rem;
-    font-weight: bold;
+header h1 {
+    font-size: 42px;
+    color: #8bd66b;
+    margin-bottom: 10px;
 }
 
-h1 {
-    font-size: clamp(2.2rem, 6vw, 4rem);
-    line-height: 1.12;
-    margin: 1rem 0;
-}
-
-.subtitle {
-    color: #b5c0ca;
-    max-width: 650px;
-    margin: auto;
+header p {
+    color: #b8c0c8;
 }
 
 nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1.4rem;
-    margin-top: 1.5rem;
-}
-
-a {
-    color: #9cdbba;
+    background: #222932;
+    padding: 16px;
+    text-align: center;
 }
 
 nav a {
+    display: inline-block;
+    color: #8bd66b;
     text-decoration: none;
-    font-size: .9rem;
+    margin: 5px 14px;
 }
 
-.container {
+nav a:hover {
+    text-decoration: underline;
+}
+
+main {
     max-width: 1000px;
-    margin: 2rem auto;
-    padding: 0 1.25rem;
+    margin: auto;
+    padding: 30px 20px;
 }
 
 section {
-    background: #1b222b;
-    border: 1px solid #303b46;
-    padding: clamp(1.2rem, 4vw, 2.3rem);
-    margin-bottom: 1.5rem;
-    border-radius: 12px;
+    background: #191f26;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 10px;
 }
 
 h2 {
-    font-size: 1.5rem;
-    color: #9cdbba;
-    margin-bottom: 1rem;
+    color: #8bd66b;
+    font-size: 26px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #39424c;
+    padding-bottom: 10px;
 }
 
 h3 {
-    font-size: 1rem;
-    margin-bottom: .4rem;
+    color: #a5dc91;
+    margin-top: 25px;
+    margin-bottom: 12px;
 }
 
 p {
-    margin-bottom: 1rem;
+    margin-bottom: 16px;
 }
 
-p:last-child {
-    margin-bottom: 0;
-}
-
-.stats, .features {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 1rem;
-    margin-top: 1.5rem;
-}
-
-.tile {
-    background: #11171e;
-    border: 1px solid #34404b;
-    padding: 1rem;
-    border-radius: 8px;
-}
-
-.stat {
-    font-size: 2rem;
-    color: #9cdbba;
-    font-weight: bold;
-}
-
-.placeholder {
-    border: 1px dashed #65737e;
-    border-radius: 8px;
-    min-height: 150px;
-    display: grid;
-    place-items: center;
-    text-align: center;
-    padding: 1.5rem;
-    color: #b5c0ca;
-    background: #151b22;
-}
-
-img, video {
-    max-width: 100%;
-    height: auto;
-    display: block;
-    border-radius: 8px;
-}
-
-.caption {
-    font-size: .85rem;
-    color: #b5c0ca;
-    margin-top: .6rem;
-}
-
-ol {
-    padding-left: 1.5rem;
+ul, ol {
+    padding-left: 25px;
+    margin-bottom: 20px;
 }
 
 li {
-    margin-bottom: .5rem;
+    margin-bottom: 8px;
 }
 
-.site-footer {
+figure {
+    margin: 25px 0 35px;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    max-height: 850px;
+    width: auto;
+    height: auto;
+    margin: auto;
+    border-radius: 6px;
+}
+
+figcaption {
+    color: #aab3bd;
+    font-size: 14px;
     text-align: center;
-    padding: 2rem;
-    color: #aab5bf;
-    font-size: .85rem;
+    margin-top: 10px;
 }
 
-a:focus-visible {
-    outline: 2px solid #9cdbba;
-    outline-offset: 4px;
+code {
+    background: #303841;
+    color: #a5dc91;
+    padding: 3px 6px;
+    border-radius: 4px;
+}
+
+a {
+    color: #8bd66b;
+}
+
+video {
+    width: 100%;
+    border-radius: 6px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #aab3bd;
+    background: #191f26;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 30px;
+    }
+
+    section {
+        padding: 20px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<header class="site-header">
-
-    <p class="eyebrow">DATT4074 / PROJECT 1 / MAX 9</p>
-
+<header>
     <h1>Synthesizer for Dummies</h1>
-   <p class="subtitle">
-    Making sound synthesis less intimidating, one sound at a time.
-    </p>
-    </p>
-
-    <nav aria-label="Page navigation">
-        <a href="#about">Overview</a>
-        <a href="#demo">Demo</a>
-        <a href="#features">Features</a>
-        <a href="#technical">Technical</a>
-        <a href="#process">Process</a>
-    </nav>
-
+    <p>Making sound synthesis less intimidating, one sound at a time.</p>
+    <p>DATT4074 / DIGM6074 – Synthesis Workshop</p>
+    <p>Final Project | Fall 2026</p>
 </header>
 
-<main class="container">
+<nav>
+    <a href="#overview">Overview</a>
+    <a href="#demo">Demo</a>
+    <a href="#features">Features</a>
+    <a href="#technical">Technical</a>
+    <a href="#process">Development</a>
+    <a href="#reflection">Reflection</a>
+    <a href="#files">Project Files</a>
+</nav>
 
-    <section id="about">
+<main>
 
-        <h2>About the Project</h2>
+<section id="overview">
 
+    <h2>Project Overview</h2>
 
-<p>
-    I've always wanted to be a cool DJ, but the thought of working
-    with breadboards, complicated synthesizers, and all their
-    different controls has always intimidated me. This inspired
-    me to create my own digital synthesizer in Max 9, designed
-    to make sound synthesis more approachable and enjoyable
-    for beginners.
-</p>
+    <p>
+        Synthesizer for Dummies is an interactive virtual analog
+        synthesizer developed in Max 9. The project explores how
+        sound synthesis can be made more accessible to people who
+        have little or no experience with electronic music production.
+    </p>
 
-<p>
-    Using the technical and creative skills I've developed
-    throughout university, I brought together different
-    techniques to create an interactive musical instrument.
-    The synthesizer features three different waveforms,
-    customizable sound controls, presets, and a three-track
-    recording and playback system that allows users to layer
-    sounds and create their own musical compositions.
-</p>
+    <p>
+        Synthesizers can often feel intimidating because of their
+        technical terminology, complicated interfaces, and large
+        number of controls. My goal was to create a simplified
+        environment where users could experiment with sound,
+        understand basic synthesis concepts, and create their own
+        musical compositions without needing extensive technical
+        knowledge.
+    </p>
 
-<p>
-    The goal of Synthesizer for Dummies is to encourage
-    experimentation and creativity without requiring previous
-    experience in sound synthesis or music production. Rather
-    than being overwhelmed by complicated equipment, users
-    can explore sound at their own pace, play around with
-    different settings, and have fun making music.
-</p>
+    <p>
+        The final project combines a playable virtual keyboard,
+        adjustable sound parameters, four sound presets, real-time
+        waveform visualization, and a three-track Loop Station.
+        Users can create individual sounds and layer recordings
+        together to build short musical compositions.
+    </p>
 
+    <figure>
+        <img src="final.png"
+             alt="Completed Synthesizer for Dummies interface">
+        <figcaption>
+            Final synthesizer interface in Max 9 Presentation Mode.
+        </figcaption>
+    </figure>
 
-        <div class="stats">
+</section>
 
-            <div class="tile">
-                <div class="stat">03</div>
-                Waveforms
-            </div>
+<section id="demo">
 
-            <div class="tile">
-                <div class="stat">03</div>
-                Loop tracks
-            </div>
+    <h2>Project Demonstration</h2>
 
-            <div class="tile">
-                <div class="stat">08s</div>
-                Loop duration
-            </div>
+    <p>
+        The demonstration shows how users can select different
+        presets, play notes, modify synthesis parameters, and
+        record multiple layers using the Loop Station.
+    </p>
 
-        </div>
+    <!-- Insert demonstration video here -->
 
-    </section>
+</section>
 
-    <section>
+<section id="features">
 
-        <h2>Instrument Interface</h2>
+    <h2>Key Features</h2>
 
-        <div class="placeholder">
-            Synthesizer interface screenshot — to be added
-        </div>
+    <h3>Oscillator and Waveform Selection</h3>
 
-    </section>
+    <p>
+        Users can select between sine, sawtooth, and square
+        waveforms. Each waveform produces a different sound
+        character, allowing users to explore how the shape of
+        a signal affects what they hear.
+    </p>
 
-    <section id="demo">
+    <h3>ADSR Envelope</h3>
 
-        <h2>Video Demonstration</h2>
+    <p>
+        The attack, decay, sustain, and release controls allow
+        users to shape how a sound develops over time. These
+        parameters can create anything from short, sharp notes
+        to slower atmospheric sounds.
+    </p>
 
-        <div class="placeholder">
-            Demonstration video — to be added
-        </div>
+    <h3>Filter and Modulation</h3>
 
-    </section>
+    <p>
+        The filter controls allow users to adjust cutoff frequency
+        and resonance. A low-frequency oscillator (LFO) adds
+        movement to the sound by continuously modulating the
+        filter cutoff.
+    </p>
 
-    <section id="features">
+    <h3>Sound Presets</h3>
 
-        <h2>Instrument Features</h2>
+    <p>
+        Four presets provide accessible starting points for
+        users who are unfamiliar with synthesis parameters.
+    </p>
 
-        <div class="features">
+    <ul>
+        <li><strong>Soft:</strong> A gentle and smooth sound.</li>
+        <li><strong>Synth:</strong> A stronger bass-like sound.</li>
+        <li><strong>Ambient:</strong> A slow, atmospheric sound.</li>
+        <li><strong>Wobble:</strong> A sound with noticeable modulation.</li>
+    </ul>
 
-            <div class="tile">
-                <h3>Oscillators</h3>
-                <p>Sine, sawtooth and square waveforms.</p>
-            </div>
+    <h3>Three-Track Loop Station</h3>
 
-            <div class="tile">
-                <h3>ADSR Envelope</h3>
-                <p>Adjust attack, decay, sustain and release.</p>
-            </div>
+    <p>
+        The Loop Station allows users to record and play back
+        three independent audio tracks. Each track has its own
+        recording, playback, and clearing controls, with an
+        eight-second recording buffer.
+    </p>
 
-            <div class="tile">
-                <h3>Filter &amp; LFO</h3>
-                <p>Shape frequency content and introduce modulation.</p>
-            </div>
+    <p>
+        Users can combine different presets and recordings to
+        create layered musical compositions. Global playback,
+        stop, and volume controls allow users to manage their
+        recordings together.
+    </p>
 
-            <div class="tile">
-                <h3>Presets</h3>
-                <p>Recall different sound configurations.</p>
-            </div>
+    <h3>Real-Time Visualization</h3>
 
-            <div class="tile">
-                <h3>Loop Station</h3>
-                <p>Record, play and clear three independent eight-second tracks.</p>
-            </div>
+    <p>
+        An oscilloscope displays the audio signal while the
+        synthesizer is being played. This provides visual
+        feedback and helps users connect the sounds they hear
+        with their underlying waveforms.
+    </p>
 
-            <div class="tile">
-                <h3>Keyboard</h3>
-                <p>Play notes directly through the instrument interface.</p>
-            </div>
+</section>
 
-        </div>
+<section id="technical">
 
-    </section>
+    <h2>Technical Implementation</h2>
 
-    <section>
+    <p>
+        The project was developed entirely in Max 9 using
+        visual programming and MSP audio-processing objects.
+        Individual components were developed and tested before
+        being combined into a complete synthesizer.
+    </p>
 
-        <h2>How to Use</h2>
+    <ul>
+        <li>
+            <code>kslider</code> provides the interactive
+            virtual keyboard.
+        </li>
 
-        <ol>
-            <li>Open the patch in Max 9 and enable audio.</li>
+        <li>
+            <code>mtof</code> converts MIDI note numbers
+            into frequencies.
+        </li>
 
-            <li>Select a waveform or preset and play the keyboard.</li>
+        <li>
+            <code>cycle~</code>, <code>saw~</code>, and
+            <code>rect~</code> generate the three waveforms.
+        </li>
 
-            <li>Experiment with the envelope, filter and modulation controls.</li>
+        <li>
+            <code>umenu</code> and <code>selector~</code>
+            allow users to switch between oscillators.
+        </li>
 
-            <li>Enable recording on a track, play for eight seconds,
-                then disable recording and enable playback.</li>
+        <li>
+            <code>adsr~</code> controls the amplitude
+            envelope of each note.
+        </li>
 
-            <li>Repeat on other tracks to layer sounds. Use the shared
-                playback controls to start or stop the loops.</li>
-        </ol>
+        <li>
+            <code>svf~</code> provides frequency filtering.
+        </li>
 
-    </section>
+        <li>
+            <code>cycle~</code> generates low-frequency
+            modulation for the filter.
+        </li>
 
-    <section id="technical">
+        <li>
+            <code>scope~</code> visualizes the audio signal.
+        </li>
 
-        <h2>Technical Implementation</h2>
+        <li>
+            <code>preset</code> stores and recalls different
+            synthesizer parameter configurations.
+        </li>
 
-        <p>
-            The patch converts MIDI note values into oscillator
-            frequencies using <code>mtof</code>. A signal selector
-            switches between waveforms, while an ADSR envelope
-            shapes amplitude. A state-variable filter and
-            low-frequency oscillator provide further sound
-            manipulation. Audio buffers, recording objects and
-            looping playback objects support the multitrack
-            recording system.
-        </p>
+        <li>
+            <code>buffer~</code>, <code>record~</code>, and
+            <code>groove~</code> manage audio storage,
+            recording, and looping.
+        </li>
 
-        <div class="placeholder">
-            Max patcher screenshot — to be added
-        </div>
+        <li>
+            <code>*~</code> controls signal amplitude
+            and output volume.
+        </li>
 
-    </section>
+        <li>
+            <code>ezdac~</code> sends the audio signal
+            to the computer's audio output.
+        </li>
+    </ul>
 
-    <section id="process">
+</section>
 
-        <h2>Development Process &amp; Reflection</h2>
+<section id="process">
 
-        <p>
-            The project developed from a basic oscillator system
-            into a playable instrument with sound-shaping controls,
-            presets and multitrack recording.
-        </p>
+    <h2>Development Process</h2>
 
-        <p class="caption">
-            Further development documentation, research and
-            reflection to be added.
-        </p>
+    <p>
+        The synthesizer was developed incrementally throughout
+        the semester. I started with basic sound generation
+        before introducing more complex synthesis features,
+        recording capabilities, and interface design.
+    </p>
 
-    </section>
+    <h3>Stage 1 – Basic Sound Generation</h3>
 
-    <section>
+    <p>
+        I began by creating a simple patch that connected a
+        virtual keyboard to a sine wave oscillator. The MIDI
+        note values were converted into frequencies using
+        mtof, allowing the oscillator to generate different
+        pitches. This established the foundation for the
+        rest of the project.
+    </p>
 
-        <h2>Project Files</h2>
+    <figure>
+        <img src="dev1.png"
+             alt="Initial sine wave oscillator patch">
+        <figcaption>
+            Figure 1. Initial keyboard and sine wave oscillator.
+        </figcaption>
+    </figure>
 
-        <p>Max patch download — to be added.</p>
+    <h3>Stage 2 – Multiple Waveforms</h3>
 
-    </section>
+    <p>
+        I expanded the synthesizer by introducing sawtooth
+        and square wave oscillators. A dropdown menu was
+        connected to a selector object so users could switch
+        between the three waveforms. This allowed the
+        synthesizer to produce a wider variety of sounds.
+    </p>
+
+    <figure>
+        <img src="dev2.png"
+             alt="Multiple oscillators and waveform selector">
+        <figcaption>
+            Figure 2. Introduction of multiple waveforms.
+        </figcaption>
+    </figure>
+
+    <h3>Stage 3 – ADSR Envelope</h3>
+
+    <p>
+        One of the limitations of the early patch was that
+        the oscillator could continue producing sound after
+        a note was played. I introduced an ADSR envelope
+        connected to the keyboard's velocity output to
+        control when notes begin and end.
+    </p>
+
+    <p>
+        This also introduced greater control over the
+        character and duration of each sound.
+    </p>
+
+    <figure>
+        <img src="dev3.png"
+             alt="ADSR envelope implementation">
+        <figcaption>
+            Figure 3. Integration of the ADSR envelope.
+        </figcaption>
+    </figure>
+
+    <h3>Stage 4 – Filter Implementation</h3>
+
+    <p>
+        The next stage involved adding a state-variable
+        filter to control the frequency content of the
+        synthesizer. Adjusting the cutoff frequency allowed
+        me to experiment with brighter and darker sounds.
+        Resonance and LFO modulation were subsequently
+        introduced to expand the sound design possibilities.
+    </p>
+
+    <figure>
+        <img src="dev4.png"
+             alt="State-variable filter connected to synthesizer">
+        <figcaption>
+            Figure 4. Development of the filtering system.
+        </figcaption>
+    </figure>
+
+    <h3>Stage 5 – Expanding the Synthesizer</h3>
+
+    <p>
+        After establishing the main signal-processing system,
+        I introduced adjustable controls for the synthesis
+        parameters, waveform visualization, and a preset
+        system. These additions made it easier to experiment
+        with different sounds without directly modifying
+        the underlying patch.
+    </p>
+
+    <figure>
+        <img src="dev5.png"
+             alt="Early synthesizer interface with adjustable controls">
+        <figcaption>
+            Figure 5. Early interface with expanded synthesis controls.
+        </figcaption>
+    </figure>
+
+    <h3>Stage 6 – Recording and Looping</h3>
+
+    <p>
+        I wanted the project to go beyond playing individual
+        notes and allow users to create something musical.
+        To achieve this, I developed a three-track recording
+        and looping system using buffer~, record~, and
+        groove~ objects.
+    </p>
+
+    <p>
+        Each track uses an independent eight-second buffer.
+        Users can record a sound, play it back continuously,
+        and record additional sounds on other tracks. I also
+        introduced global playback and stop controls, along
+        with a shared master volume.
+    </p>
+
+    <figure>
+        <img src="dev6.png"
+             alt="Three-track recording and looping patcher">
+        <figcaption>
+            Figure 6. Technical implementation of the three-track
+            Loop Station.
+        </figcaption>
+    </figure>
+
+    <h3>Stage 7 – Presentation Mode and Interface Development</h3>
+
+    <p>
+        Alongside the technical development, I experimented
+        with organizing the synthesizer in Max's Presentation
+        Mode. I separated the oscillator, filter, ADSR
+        envelope, presets, and audio output into individual
+        panels to make the interface easier to navigate.
+    </p>
+
+    <p>
+        The early interface was functional but still lacked
+        clear instructions and visual hierarchy. I later
+        refined the design through consistent labels,
+        colour coding, simplified presets, and the
+        integration of the Loop Station.
+    </p>
+
+    <figure>
+        <img src="dev7.png"
+             alt="Early Presentation Mode interface">
+        <figcaption>
+            Figure 7. Early experiments with Presentation Mode
+            and interface organization.
+        </figcaption>
+    </figure>
+
+    <h3>Final Interface</h3>
+
+    <p>
+        The final interface brings all the components together
+        into a single interactive environment. Green headings
+        identify the main sections, while red and green
+        controls distinguish recording from playback.
+    </p>
+
+    <p>
+        I also added step-by-step instructions to guide
+        first-time users through selecting a preset, playing
+        notes, and recording loops. These changes support
+        the original goal of making sound synthesis less
+        intimidating and more approachable.
+    </p>
+
+    <figure>
+        <img src="final.png"
+             alt="Final Synthesizer for Dummies presentation interface">
+        <figcaption>
+            Figure 8. Completed Synthesizer for Dummies interface.
+        </figcaption>
+    </figure>
+
+</section>
+
+<section id="instructions">
+
+    <h2>How to Use</h2>
+
+    <ol>
+        <li>Open the project in Max 9.</li>
+        <li>Click the speaker icon to enable audio.</li>
+        <li>Select one of the four sound presets.</li>
+        <li>Play notes using the virtual keyboard.</li>
+        <li>Experiment with the synthesis parameters.</li>
+        <li>Enable Record on Track 1 and play some notes.</li>
+        <li>Turn off Record and enable Play to hear the loop.</li>
+        <li>Repeat with Tracks 2 and 3 to layer sounds.</li>
+        <li>Use Play All and Stop All to control the tracks.</li>
+        <li>Use Clear to remove unwanted recordings.</li>
+    </ol>
+
+    <p>
+        Each track has an eight-second recording buffer.
+        Recordings shorter than eight seconds may contain
+        silence during playback.
+    </p>
+
+</section>
+
+<section id="reflection">
+
+    <h2>Reflection and Future Development</h2>
+
+    <p>
+        Developing this project helped me understand how
+        individual sound synthesis components work together.
+        At the beginning of the semester, I had limited
+        experience with Max and audio programming. Building
+        the synthesizer in smaller stages made the process
+        more manageable and allowed me to understand each
+        component before introducing additional features.
+    </p>
+
+    <p>
+        One of the main challenges was troubleshooting the
+        connections between objects. Small errors in signal
+        routing, waveform selection, or playback controls
+        could prevent an entire section from functioning.
+        Through experimentation and testing, I became more
+        comfortable identifying these problems and
+        understanding the flow of audio signals.
+    </p>
+
+    <p>
+        Another important aspect of the project was balancing
+        technical functionality with accessibility. Although
+        the underlying patch became increasingly complex,
+        I wanted the final interface to remain approachable.
+        The presets, organized panels, and instructions
+        helped simplify the experience.
+    </p>
+
+    <p>
+        If I were to continue developing the project, I would
+        explore adjustable loop durations, tempo-based
+        synchronization, additional sound effects, and
+        exporting completed musical compositions. These
+        features would provide users with more flexibility
+        when creating and sharing their music.
+    </p>
+
+    <p>
+        Overall, the project demonstrates how visual
+        programming can be used to create an interactive
+        musical instrument that encourages learning through
+        experimentation and creative play.
+    </p>
+
+</section>
+
+<section id="files">
+
+    <h2>Project Files</h2>
+
+    <p>
+        The synthesizer was created using Max 9 by Cycling '74.
+        Max is required to open and interact with the original
+        patch.
+    </p>
+
+    <p>
+        <a href="https://github.com/zzaina-svg/DATT4074-Project-1">
+            View GitHub Repository
+        </a>
+    </p>
+
+</section>
+
+<section id="references">
+
+    <h2>Resources</h2>
+
+    <ul>
+        <li>
+            Cycling '74.
+            <a href="https://cycling74.com/products/max">
+                Max
+            </a>
+        </li>
+
+        <li>
+            Cycling '74.
+            <a href="https://docs.cycling74.com/">
+                Max Documentation and Object Reference
+            </a>
+        </li>
+    </ul>
+
+</section>
 
 </main>
 
-<footer class="site-footer">
-    Zaina Khan · Synthesizer for Dummies · DATT4074 · 2026
+<footer>
+    <p>Synthesizer for Dummies | DATT4074 / DIGM6074</p>
+    <p>Created using Max 9 | Fall 2026</p>
 </footer>
 
 </body>
