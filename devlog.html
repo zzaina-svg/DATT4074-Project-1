@@ -1,0 +1,952 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Development Log | Synthesizer for Dummies</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        margin: 0;
+        background: #181818;
+        color: #dddddd;
+        font-family: Arial, Helvetica, sans-serif;
+        line-height: 1.8;
+    }
+
+    header {
+        background: #242424;
+        text-align: center;
+        padding: 65px 20px;
+        border-bottom: 2px solid #79d66b;
+    }
+
+    header h1 {
+        color: #79d66b;
+        font-size: 42px;
+        margin: 0 0 10px;
+    }
+
+    header h2 {
+        color: #eeeeee;
+        font-weight: normal;
+        font-size: 24px;
+        margin: 0 0 20px;
+    }
+
+    header p {
+        color: #bbbbbb;
+        margin: 5px;
+    }
+
+    .button {
+        display: inline-block;
+        background: #79d66b;
+        color: #181818;
+        text-decoration: none;
+        font-weight: bold;
+        padding: 10px 22px;
+        border-radius: 6px;
+        margin-top: 25px;
+    }
+
+    .button:hover {
+        background: #a0ed94;
+    }
+
+    main {
+        max-width: 1000px;
+        margin: auto;
+        padding: 35px 20px;
+    }
+
+    .intro {
+        margin-bottom: 30px;
+    }
+
+    .note {
+        font-size: 14px;
+        color: #aaaaaa;
+    }
+
+    .navigation {
+        background: #242424;
+        padding: 25px;
+        border-radius: 10px;
+        margin-bottom: 40px;
+    }
+
+    .navigation h2 {
+        color: #79d66b;
+        margin-top: 0;
+    }
+
+    .week-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .week-links a {
+        color: #dddddd;
+        background: #333333;
+        border: 1px solid #444444;
+        padding: 7px 15px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+    .week-links a:hover {
+        color: #181818;
+        background: #79d66b;
+    }
+
+    .entry {
+        background: #242424;
+        border-left: 4px solid #79d66b;
+        padding: 30px;
+        border-radius: 8px;
+        margin-bottom: 30px;
+        scroll-margin-top: 20px;
+    }
+
+    .date {
+        color: #79d66b;
+        font-size: 13px;
+        font-weight: bold;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+    }
+
+    .entry h2 {
+        color: #ffffff;
+        font-size: 27px;
+        line-height: 1.3;
+        margin-top: 8px;
+    }
+
+    .entry h3 {
+        color: #79d66b;
+        font-size: 17px;
+        margin-bottom: 5px;
+        margin-top: 25px;
+    }
+
+    .entry p {
+        margin-top: 5px;
+    }
+
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+        margin-top: 25px;
+    }
+
+    figure {
+        margin: 20px 0;
+    }
+
+    .gallery figure {
+        margin: 0;
+    }
+
+    figure img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 6px;
+        border: 1px solid #444444;
+    }
+
+    .inspiration img {
+        max-width: 300px;
+        margin: auto;
+    }
+
+    figcaption {
+        color: #aaaaaa;
+        font-size: 13px;
+        text-align: center;
+        margin-top: 10px;
+        line-height: 1.6;
+    }
+
+    a {
+        color: #79d66b;
+    }
+
+    code {
+        color: #a4e99a;
+        background: #181818;
+        padding: 2px 5px;
+        border-radius: 3px;
+    }
+
+    .top-link {
+        display: block;
+        text-align: right;
+        font-size: 13px;
+        margin-top: 20px;
+    }
+
+    footer {
+        text-align: center;
+        background: #242424;
+        border-top: 1px solid #444444;
+        padding: 35px 20px;
+        color: #aaaaaa;
+        font-size: 14px;
+    }
+
+    @media (max-width: 650px) {
+        header h1 {
+            font-size: 30px;
+        }
+
+        .entry {
+            padding: 20px;
+        }
+
+        .gallery {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+</head>
+
+<body id="top">
+
+<header>
+    <h1>Synthesizer for Dummies</h1>
+    <h2>Development Log</h2>
+    <p>DATT4074 — Synthesis Workshop</p>
+    <p>Digital Media | York University | Fall 2026</p>
+    <p>September 23 – December 2, 2026</p>
+
+    <a class="button" href="index.html">
+        Back to Main Project
+    </a>
+</header>
+
+<main>
+
+<div class="intro">
+    <h2>Project Development Journey</h2>
+
+    <p>
+        This development log documents the evolution of Synthesizer
+        for Dummies, from its initial inspiration as a motion-controlled
+        musical instrument to its final development as an interactive
+        virtual synthesizer and loop station created in Max 9.
+    </p>
+
+    <p>
+        Each entry reflects on my progress, insights, next steps
+        and challenges throughout the semester.
+    </p>
+
+    <p class="note">
+        This log was compiled retrospectively using project notes,
+        development screenshots and reflections on the development
+        process.
+    </p>
+</div>
+
+<nav class="navigation">
+    <h2>Weekly Entries</h2>
+
+    <div class="week-links">
+        <a href="#week3">Week 3</a>
+        <a href="#week4">Week 4</a>
+        <a href="#week5">Week 5</a>
+        <a href="#week6">Week 6</a>
+        <a href="#week7">Week 7</a>
+        <a href="#week8">Week 8</a>
+        <a href="#week9">Week 9</a>
+        <a href="#week10">Week 10</a>
+        <a href="#week11">Week 11</a>
+        <a href="#week12">Week 12</a>
+    </div>
+</nav>
+
+<!-- WEEK 3 -->
+
+<section class="entry" id="week3">
+
+<div class="date">Week 3 — September 23, 2026</div>
+
+<h2>Initial Brainstorming and Project Inspiration</h2>
+
+<h3>Progress</h3>
+
+<p>
+This week, I began brainstorming potential ideas for my project.
+I wanted to create something interactive that involved music and
+sound, as this was an area I had always been interested in but
+never really explored from a technical perspective. I was
+particularly interested in how technology could allow people to
+create music without necessarily knowing how to play a traditional
+instrument. One direction I considered was creating a digital
+instrument that responded to physical movements and gestures.
+</p>
+
+<h3>Insights</h3>
+
+<p>
+I found the idea of combining physical computing with music
+interesting because it offered a different way of interacting
+with sound. I also wanted my project to be something enjoyable
+and accessible to people with little to no musical experience,
+including myself.
+</p>
+
+<h3>Next Steps</h3>
+
+<p>
+Research existing interactive musical instruments and explore
+how Max, sensors and physical computing could be used to
+develop my project.
+</p>
+
+<h3>Roadblocks</h3>
+
+<p>
+At this stage, I was still unsure about the technical requirements
+of my idea. Since I had limited experience with physical computing
+and sound synthesis, I needed to better understand what would be
+achievable within the semester.
+</p>
+
+<a class="top-link" href="#top">Back to top ↑</a>
+
+</section>
+
+<!-- WEEK 4 -->
+
+<section class="entry" id="week4">
+
+<div class="date">Week 4 — September 30, 2026</div>
+
+<h2>Research and Project Inspiration</h2>
+
+<h3>Progress</h3>
+
+<p>
+This week, I continued researching interactive musical instruments
+to develop my project idea. One of my main inspirations was
+Imogen Heap's Mi.Mu Gloves, which allow users to create and
+manipulate sound through hand movements and gestures. I was
+interested in creating a simplified version of this concept
+using Max, Daisy Seed and motion sensors. My goal was to create
+an interactive experience where users could experiment with sound
+through movement rather than relying on a traditional musical
+instrument.
+</p>
+
+<h3>Insights</h3>
+
+<p>
+What interested me most about the Mi.Mu Gloves was how natural
+and expressive the interaction between movement and sound could
+be. It made me think more about the user experience and how I
+could make music creation feel less intimidating for beginners.
+</p>
+
+<h3>Next Steps</h3>
+
+<p>
+Explore how motion sensors could communicate with Max and
+investigate how different movements could be translated into
+changes in sound, such as pitch and volume.
+</p>
+
+<h3>Roadblocks</h3>
+
+<p>
+Although I was excited about the concept, I was beginning to
+realize how much technical knowledge would be required. I was
+particularly concerned about connecting the physical components
+to Max and getting them to communicate properly.
+</p>
+
+<figure class="inspiration">
+    <img src="mimu-glove.webp"
+         alt="Mi.Mu motion-controlled musical glove"
+         loading="lazy"
+         onerror="this.style.display='none'">
+
+    <figcaption>
+        Mi.Mu Gloves — inspiration for my original project concept.
+        <br>
+        Learn more:
+        <a href="https://mimugloves.com/" target="_blank"
+           rel="noopener noreferrer">Mi.Mu Gloves</a>.
+    </figcaption>
+</figure>
+
+<a class="top-link" href="#top">Back to top ↑</a>
+
+</section>
+
+<!-- WEEK 5 -->
+
+<section class="entry" id="week5">
+
+<div class="date">Week 5 — October 7, 2026</div>
+
+<h2>Exploring the Technical Requirements</h2>
+
+<h3>Progress</h3>
+
+<p>
+This week, I focused on exploring the technical requirements of
+my motion-controlled instrument. I began looking into how Max
+could be used alongside physical computing components to generate
+and manipulate sound. I considered how different hand movements
+could control musical elements such as pitch and volume. However,
+as I continued exploring the idea, I realized that the project
+would require a significant amount of hardware and software
+integration.
+</p>
+
+<h3>Insights</h3>
+
+<p>
+I began to understand that having an interesting concept does
+not necessarily mean it will be easy to execute. Although I was
+interested in the physical interaction aspect of the project,
+I felt more comfortable working within a digital environment.
+This made me start questioning whether a software-based
+instrument would be a better direction for me.
+</p>
+
+<h3>Next Steps</h3>
+
+<p>
+Continue exploring the feasibility of the original concept
+and consider alternative ways of creating an interactive musical
+instrument without relying heavily on physical computing.
+</p>
+
+<h3>Roadblocks</h3>
+
+<p>
+My biggest challenge was my limited understanding of hardware
+and how sensors communicate with software. I was also concerned
+that I would spend too much time troubleshooting the physical
+components rather than developing the actual musical experience.
+</p>
+
+<a class="top-link" href="#top">Back to top ↑</a>
+
+</section>
+
+<!-- WEEK 6 -->
+
+<section class="entry" id="week6">
+
+<div class="date">Week 6 — October 21, 2026</div>
+
+<h2>Changing the Direction of My Project</h2>
+
+<h3>Progress</h3>
+
+<p>
+This week, I decided to move away from my original idea of
+creating a motion-controlled musical instrument. Although I
+liked the concept, I found the physical computing aspect too
+challenging. Physical computing is not necessarily my strong
+suit, and I feel much more comfortable working within digital
+environments. Instead, I decided to create a virtual synthesizer
+entirely within Max. I wanted to maintain my original interest
+in music and interactivity while developing something that was
+more achievable.
+</p>
+
+<h3>Insights</h3>
+
+<p>
+I realized that changing my project direction did not mean
+abandoning my original motivation. I could still create an
+interactive musical experience without relying on physical
+components. This also gave me an opportunity to focus more
+on sound design, programming and the user experience.
+</p>
+
+<h3>Next Steps</h3>
+
+<p>
+Research how synthesizers work, explore different sound-generating
+objects in Max and begin planning the functionality of my
+virtual instrument.
+</p>
+
+<h3>Roadblocks</h3>
+
+<p>
+Changing my concept halfway through the semester meant that
+I needed to rethink the project's structure and manage my
+remaining development time carefully. I also had limited
+knowledge of sound synthesis, which was something I needed
+to learn moving forward.
+</p>
+
+<a class="top-link" href="#top">Back to top ↑</a>
+
+</section>
+
+<!-- WEEK 7 -->
+
+<section class="entry" id="week7">
+
+<div class="date">Week 7 — October 28, 2026</div>
+
+<h2>Planning the Virtual Synthesizer</h2>
+
+<h3>Progress</h3>
+
+<p>
+After changing my project direction last week, I began planning
+what I wanted my virtual synthesizer to look like and how it
+would function. I started exploring the basic components of a
+synthesizer, including oscillators, waveforms, filters and
+envelopes. Since I do not have much experience with music
+production, I wanted to create something that would be easy
+to understand and enjoyable to experiment with. My initial
+goal was to develop a functioning virtual keyboard that would
+allow users to play notes and switch between different sounds.
+</p>
+
+<h3>Insights</h3>
+
+<p>
+Through my research, I realized how complex synthesizers can
+be. There are many different ways to generate and manipulate
+sound, which can be overwhelming for a beginner. This
+encouraged me to prioritize simplicity and accessibility
+rather than trying to recreate a professional synthesizer.
+</p>
+
+<h3>Next Steps</h3>
+
+<p>
+Begin building the synthesizer in Max, starting with a virtual
+keyboard, basic sound generation and audio output. Once these
+components are functioning, experiment with additional waveforms
+and controls.
+</p>
+
+<h3>Roadblocks</h3>
+
+<p>
+I was still unfamiliar with many of the audio-related objects
+in Max and how they worked together. I needed to spend time
+understanding the relationship between MIDI notes, frequencies
+and audio signals before developing more advanced features.
+</p>
+
+<a class="top-link" href="#top">Back to top ↑</a>
+
+</section>
+
+<!-- WEEK 8 -->
+
+<section class="entry" id="week8">
+
+<div class="date">Week 8 — November 4, 2026</div>
+
+<h2>Building the Virtual Synthesizer</h2>
+
+<h3>Progress</h3>
+
+<p>
+This week, I began developing the actual synthesizer in Max.
+I started by creating a virtual keyboard and connecting it
+to oscillators to generate sound. I experimented with three
+different waveforms: sine, sawtooth and square. I also worked
+on creating a selection system that would allow users to
+switch between these sounds while playing the instrument.
+Once I had the basic sound generation working, I began
+exploring additional features such as envelopes and filters
+to give users more control over the sound.
+</p>
+
+<h3>Insights</h3>
+
+<p>
+I learned how MIDI notes are converted into frequencies and
+how different waveforms can produce completely different sounds
+even when playing the same note. Working directly with Max
+helped me better understand how individual objects communicate
+and how their connections affect the overall functionality
+of the instrument.
+</p>
+
+<h3>Next Steps</h3>
+
+<p>
+Continue refining the waveform selection system, experiment
+with sound manipulation and explore additional features that
+could make the synthesizer more interactive.
+</p>
+
+<h3>Roadblocks</h3>
+
+<p>
+One of the main issues I encountered was getting the sine
+waveform to function properly, even though the sawtooth and
+square waveforms were working. After experimenting with
+different settings and troubleshooting the connections, I
+discovered that changing the keyboard mode helped resolve
+the issue. This process involved a lot of trial and error
+but helped me become more comfortable working with Max.
+</p>
+
+<div class="gallery">
+
+    <figure>
+        <img src="dev1.png"
+             alt="Initial keyboard and sine oscillator patch"
+             loading="lazy">
+        <figcaption>
+            Initial Max patch using a virtual keyboard,
+            MIDI-to-frequency conversion and a sine oscillator.
+        </figcaption>
+    </figure>
+
+    <figure>
+        <img src="dev2.png"
+             alt="Three waveform oscillators and selection menu"
+             loading="lazy">
+        <figcaption>
+            Expanding the synthesizer to include sine,
+            sawtooth and square waveforms.
+        </figcaption>
+    </figure>
+
+</div>
+
+<a class="top-link" href="#top">Back to top ↑</a>
+
+</section>
+
+<!-- WEEK 9 -->
+
+<section class="entry" id="week9">
+
+<div class="date">Week 9 — November 11, 2026</div>
+
+<h2>Sound Manipulation and Refinement</h2>
+
+<h3>Progress</h3>
+
+<p>
+This week, I focused on improving the sound produced by my
+synthesizer. After developing the three waveform options,
+I began experimenting with an ADSR envelope, which controls
+the attack, decay, sustain and release of each note. I also
+introduced a low-pass filter using the <code>svf~</code>
+object in Max to experiment with different sound textures.
+Additionally, I refined the waveform selection system by
+adding a <code>+ 1</code> object to ensure the menu values
+corresponded to the correct oscillator inputs.
+</p>
+
+<h3>Insights</h3>
+
+<p>
+I learned that creating a synthesizer involves much more than
+simply generating different frequencies. The way a sound
+begins, continues and ends can significantly change how it
+feels. I also discovered how filters can change the character
+of a sound by reducing certain frequencies.
+</p>
+
+<h3>Next Steps</h3>
+
+<p>
+Explore ways to make the synthesizer more interactive and
+engaging beyond simply playing individual notes. I wanted
+users to be able to experiment with sounds and potentially
+create their own musical compositions.
+</p>
+
+<h3>Roadblocks</h3>
+
+<p>
+Connecting the envelope and filter correctly was challenging,
+particularly when determining where each object belonged
+within the audio signal chain. I spent time rearranging
+connections and testing different values to better understand
+how these components affected the final sound.
+</p>
+
+<div class="gallery">
+
+    <figure>
+        <img src="dev3.png"
+             alt="Synthesizer patch with ADSR envelope"
+             loading="lazy">
+        <figcaption>
+            Introducing the ADSR envelope and correcting
+            the waveform selection system.
+        </figcaption>
+    </figure>
+
+    <figure>
+        <img src="dev4.png"
+             alt="Synthesizer patch with low-pass filter"
+             loading="lazy">
+        <figcaption>
+            Experimenting with a low-pass filter and
+            adjustable cutoff frequency.
+        </figcaption>
+    </figure>
+
+</div>
+
+<a class="top-link" href="#top">Back to top ↑</a>
+
+</section>
+
+<!-- WEEK 10 -->
+
+<section class="entry" id="week10">
+
+<div class="date">Week 10 — November 18, 2026</div>
+
+<h2>Interface Design and Recording Functionality</h2>
+
+<h3>Progress</h3>
+
+<p>
+This week, I began experimenting with the visual layout of
+my synthesizer using Presentation Mode in Max. I organized
+the interface into different sections, including the oscillator,
+filter, ADSR envelope, presets and master output. However,
+I felt that simply allowing users to play notes and adjust
+sound settings was not interactive enough. I wanted users
+to have the ability to create their own music, so I began
+developing a recording and looping system. I experimented
+with the <code>buffer~</code>, <code>record~</code> and
+<code>groove~</code> objects to store recorded audio and
+play it back.
+</p>
+
+<h3>Insights</h3>
+
+<p>
+While designing the interface, I realized that having too
+many technical controls could make the synthesizer intimidating
+for someone with no musical background. This made me reconsider
+which features were necessary and how I could make the
+experience more enjoyable. The recording and looping
+functionality introduced a more creative way for users
+to interact with the instrument.
+</p>
+
+<h3>Next Steps</h3>
+
+<p>
+Develop three independent recording tracks that allow users
+to layer different sounds. Continue simplifying the interface
+and make the recording and playback controls easy to understand.
+</p>
+
+<h3>Roadblocks</h3>
+
+<p>
+The recording and looping system was one of the more challenging
+parts of the project. I needed to understand how audio buffers
+stored recordings and how playback could be controlled
+independently. Getting the recordings to repeat continuously
+also required additional troubleshooting.
+</p>
+
+<figure>
+    <img src="dev5.png"
+         alt="Early synthesizer presentation mode interface"
+         loading="lazy">
+    <figcaption>
+        Early interface design in Presentation Mode,
+        experimenting with the organization of sound controls.
+    </figcaption>
+</figure>
+
+<figure>
+    <img src="dev6.png"
+         alt="Max patch showing three recording and looping tracks"
+         loading="lazy">
+    <figcaption>
+        Developing the three-track recording and looping system
+        using separate audio buffers and playback controls.
+    </figcaption>
+</figure>
+
+<a class="top-link" href="#top">Back to top ↑</a>
+
+</section>
+
+<!-- WEEK 11 -->
+
+<section class="entry" id="week11">
+
+<div class="date">Week 11 — November 25, 2026</div>
+
+<h2>Refining the Interface and Loop Station</h2>
+
+<h3>Progress</h3>
+
+<p>
+This week, I focused on bringing the different components of
+my synthesizer together into a more organized and user-friendly
+interface. I continued developing the three-track loop station,
+allowing users to record, play, clear and layer their own
+sounds. Each track was designed to hold up to eight seconds
+of audio. I also worked on the visual appearance of the
+instrument by organizing the controls into separate panels,
+introducing colour-coded buttons and adding preset options
+labelled Soft, Synth, Ambient and Wobble.
+</p>
+
+<p>
+At this stage, I decided to name my project "Synthesizer for
+Dummies" because I wanted it to appeal to people who have
+little to no experience with synthesizers.
+</p>
+
+<h3>Insights</h3>
+
+<p>
+I realized that the interface was just as important as the
+technical functionality. Even if the instrument worked
+properly, users might struggle to interact with it without
+clear instructions. Adding simple labels and visual cues
+helped make the experience more approachable.
+</p>
+
+<h3>Next Steps</h3>
+
+<p>
+Finalize the interface, add step-by-step instructions and
+test the recording and looping functionality before preparing
+the final demonstration.
+</p>
+
+<h3>Roadblocks</h3>
+
+<p>
+One of my main challenges was getting the recorded tracks
+to loop continuously rather than playing only once. I
+addressed this by using the <code>loadmess loop 1</code>
+object to enable looping automatically. I also needed to
+ensure that the recording and playback controls worked
+independently across all three tracks.
+</p>
+
+<a class="top-link" href="#top">Back to top ↑</a>
+
+</section>
+
+<!-- WEEK 12 -->
+
+<section class="entry" id="week12">
+
+<div class="date">Week 12 — December 2, 2026</div>
+
+<h2>Final Refinements and Project Reflection</h2>
+
+<h3>Progress</h3>
+
+<p>
+This week, I focused on finalizing Synthesizer for Dummies
+and preparing it for the final deliverable. I refined the
+Presentation Mode layout, added step-by-step instructions
+and organized the controls to make the instrument easier
+to navigate. The final project allows users to select
+different waveforms, experiment with sound settings, play
+notes and record and layer sounds using three independent
+looping tracks.
+</p>
+
+<p>
+I also began preparing the project website and demonstration
+video to showcase the instrument, explain its functionality
+and document my development process.
+</p>
+
+<h3>Insights</h3>
+
+<p>
+Looking back at my original concept, my project changed
+significantly throughout the semester. Although I initially
+wanted to create a physical motion-controlled instrument,
+I am happy with the direction I ultimately took. I entered
+this project with very little knowledge of sound synthesis
+and was able to develop an interactive musical instrument
+while learning more about Max, audio programming and
+interface design.
+</p>
+
+<h3>Next Steps</h3>
+
+<p>
+Complete the project website and demonstration video. If I
+were to continue developing this project in the future,
+I would introduce longer recording durations, additional
+sound options, adjustable loop lengths and the ability
+to export musical compositions.
+</p>
+
+<h3>Roadblocks</h3>
+
+<p>
+One of the final challenges was balancing technical
+functionality with simplicity. I wanted to provide enough
+features for users to experiment creatively without making
+the instrument overwhelming. Preparing the demonstration
+and documenting the development process were also important
+parts of communicating the final experience.
+</p>
+
+<figure>
+    <img src="final.png"
+         alt="Completed Synthesizer for Dummies interface"
+         loading="lazy">
+    <figcaption>
+        Final version of Synthesizer for Dummies, featuring
+        sound controls, presets, a virtual keyboard, a
+        three-track loop station and step-by-step instructions.
+    </figcaption>
+</figure>
+
+<a class="top-link" href="#top">Back to top ↑</a>
+
+</section>
+
+</main>
+
+<footer>
+
+    <p>Synthesizer for Dummies — Development Log</p>
+    <p>DATT4074 | Digital Media | York University | Fall 2026</p>
+
+    <a href="index.html">Return to Main Project Website</a>
+
+</footer>
+
+</body>
+</html>
+ 
